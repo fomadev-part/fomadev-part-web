@@ -44,3 +44,6 @@ export const maintenancePlans: Plan[] = [
   { id: "partenaire", name: "Partenaire", price: 80, description: "Un vrai partenariat technique.",
     features: ["Tout le Premium", "Support prioritaire (sous 4 h)", "1 nouveauté par mois", "Audit de sécurité trimestriel"] },
 ];
+
+export const notIncludedNote =
+  "Non inclus : nom de domaine, serveur (VPS), paquets npm, compte App Store (99 $/an) et compte Play Store (25 $, une seule fois). Nous vous aidons à les acheter, gratuitement.";
