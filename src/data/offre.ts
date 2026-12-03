@@ -15,7 +15,7 @@ export const creationPlans: Plan[] = [
     price: 9.9,
     altPrice: { label: "Mobile ou desktop", price: 12.9 },
     description: "Une seule cible : web, mobile (iOS + Android) ou desktop.",
-    features: ["Jusqu'à 8 écrans ou pages", "Code livré à votre nom", "Délai de 2 à 4 semaines"],
+    features: ["Jusqu'à 8 écrans ou pages", "Code livré à votre nom", "Livraison en moins de 5 jours"],
   },
   {
     id: "duo",
@@ -23,14 +23,14 @@ export const creationPlans: Plan[] = [
     price: 19.9,
     popular: true,
     description: "Mobile + Web, Web + Desktop ou Desktop + Mobile.",
-    features: ["Deux cibles au choix", "Une seule base de données", "Livraison coordonnée"],
+    features: ["Deux cibles au choix", "Une seule base de données", "Livraison en moins de 7 jours"],
   },
   {
     id: "trio",
     name: "Trio",
     price: 27.9,
     description: "Mobile + Web + Desktop.",
-    features: ["Toutes les plateformes", "Expérience identique partout", "Idéal pour lancer un produit"],
+    features: ["Toutes les plateformes", "Expérience identique partout", "Livraison en moins de 12 jours"],
   },
 ];
 

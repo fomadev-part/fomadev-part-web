@@ -13,7 +13,7 @@ export const faq = [
   },
   {
     q: "Combien de temps pour créer mon application ?",
-    a: "Entre 2 et 4 semaines selon la formule et le nombre d'écrans.",
+    a: "Moins de 5 jours pour une formule Solo, moins de 7 jours pour un Duo et moins de 12 jours pour un Trio. Le délai commence quand nous avons toutes vos informations. La validation par l'App Store et le Play Store dépend d'Apple et de Google : elle n'est pas comptée dans ce délai.",
   },
   {
     q: "Puis-je choisir mes propres technologies ?",
