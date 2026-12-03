@@ -27,4 +27,8 @@ export const faq = [
     q: "Comment se fait le paiement ?",
     a: "Nous réglons les modalités ensemble en discutant sur WhatsApp, avant de commencer.",
   },
+  {
+    q: "Comment gérez-vous les versions de mon application ?",
+    a: "Nous suivons la logique SemVer (MAJEUR.MINEUR.CORRECTIF). Chaque correction, nouveauté ou changement important reçoit un numéro de version clair, avec un journal des modifications dans les formules Pro et supérieures.",
+  },
 ];

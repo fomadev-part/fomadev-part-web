@@ -36,13 +36,13 @@ export const creationPlans: Plan[] = [
 
 export const maintenancePlans: Plan[] = [
   { id: "essentiel", name: "Essentiel", price: 15, description: "Pour garder l'application en vie.",
-    features: ["Corrections de bugs", "Support (réponse sous 48 h)", "Surveillance automatique 24h/24", "Sauvegarde mensuelle"] },
+    features: ["Corrections de bugs", "Correctifs livrés en versions numérotées", "Support (réponse sous 48 h)", "Surveillance automatique 24h/24", "Sauvegarde mensuelle"] },
   { id: "pro", name: "Pro", price: 30, description: "Pour une application qui évolue.",
-    features: ["Tout l'Essentiel", "Mises à jour de sécurité", "3 h d'améliorations par mois", "Réponse sous 24 h"] },
+    features: ["Tout l'Essentiel", "Mises à jour de sécurité", "3 h d'améliorations par mois", "Journal des modifications à chaque version", "Réponse sous 24 h"] },
   { id: "premium", name: "Premium", price: 50, description: "Pour les applications publiées sur les stores.",
-    features: ["Tout le Pro", "Suivi des avis Play Store et App Store", "Suivi des plantages", "Publication des mises à jour"] },
+    features: ["Tout le Pro", "Suivi des avis Play Store et App Store", "Suivi des plantages", "Publication des versions sur les stores"] },
   { id: "partenaire", name: "Partenaire", price: 80, description: "Un vrai partenariat technique.",
-    features: ["Tout le Premium", "Support prioritaire (sous 4 h)", "1 nouveauté par mois", "Audit de sécurité trimestriel"] },
+    features: ["Tout le Premium", "Support prioritaire (sous 4 h)", "1 nouveauté par mois", "Planification des versions majeures", "Audit de sécurité trimestriel"] },
 ];
 
 export const notIncludedNote =
