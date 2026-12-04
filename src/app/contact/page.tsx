@@ -6,6 +6,7 @@ import { LinkButton } from "@/components/shared/link-button";
 import { SectionTitle } from "@/components/shared/section-title";
 import { SelectedOffer } from "@/components/sections/selected-offer";
 import { channels, messageTemplate } from "@/data/contact";
+import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Contact — FomaDev-Part",
@@ -20,7 +21,7 @@ export default function ContactPage() {
         <SectionTitle
           tag="CONTACT"
           title="Parlons de votre projet"
-          description="Choisissez le moyen qui vous convient. Votre message arrive directement chez nous : nous le lisons personnellement, puis nous vous répondons."
+          description={`Choisissez le moyen qui vous convient. Votre message arrive directement chez ${site.founder.name}, ${site.founder.role} de ${site.name}, qui le lit personnellement et vous répond.`}
         />
         <Suspense fallback={null}>
           <SelectedOffer />

@@ -17,14 +17,19 @@ export type Channel = {
 };
 
 const c: Record<keyof typeof site.contact, string> = site.contact;
+const who = `${site.founder.name}, ${site.founder.role} de ${site.name}`;
 
 function socialActions(direct: string, profile: string): Action[] {
   const actions: Action[] = [];
   if (direct) {
     actions.push({ label: "Message direct", href: direct, external: true, primary: true });
   }
-  actions.push({ label: "Voir le profil", href: profile, external: true });
+  actions.push({ label: "Profil du fondateur", href: profile, external: true });
   return actions;
+}
+
+function socialDetail(direct: string): string {
+  return direct ? `Écrivez directement à ${who}.` : `Profil de ${who}.`;
 }
 
 const all: (Channel & { enabled: boolean })[] = [
@@ -68,7 +73,7 @@ const all: (Channel & { enabled: boolean })[] = [
   {
     id: "messenger",
     label: "Facebook Messenger",
-    detail: c.messengerDirect ? "Écrivez-nous ou découvrez notre page." : "Retrouvez-nous sur Facebook.",
+    detail: socialDetail(c.messengerDirect),
     display: `facebook.com/${c.messenger}`,
     actions: socialActions(c.messengerDirect, `https://facebook.com/${c.messenger}`),
     enabled: Boolean(c.messenger),
@@ -76,7 +81,7 @@ const all: (Channel & { enabled: boolean })[] = [
   {
     id: "instagram",
     label: "Instagram",
-    detail: c.instagramDirect ? "Écrivez-nous ou découvrez notre profil." : "Retrouvez-nous sur Instagram.",
+    detail: socialDetail(c.instagramDirect),
     display: `@${c.instagram}`,
     actions: socialActions(c.instagramDirect, `https://instagram.com/${c.instagram}`),
     enabled: Boolean(c.instagram),
@@ -84,7 +89,7 @@ const all: (Channel & { enabled: boolean })[] = [
   {
     id: "x",
     label: "X",
-    detail: c.xDirect ? "Écrivez-nous ou découvrez notre profil." : "Retrouvez-nous sur X.",
+    detail: socialDetail(c.xDirect),
     display: `@${c.x}`,
     actions: socialActions(c.xDirect, `https://x.com/${c.x}`),
     enabled: Boolean(c.x),
@@ -92,7 +97,7 @@ const all: (Channel & { enabled: boolean })[] = [
   {
     id: "threads",
     label: "Threads",
-    detail: c.threadsDirect ? "Écrivez-nous ou découvrez notre profil." : "Retrouvez-nous sur Threads.",
+    detail: socialDetail(c.threadsDirect),
     display: `@${c.threads}`,
     actions: socialActions(c.threadsDirect, `https://www.threads.com/@${c.threads}`),
     enabled: Boolean(c.threads),
