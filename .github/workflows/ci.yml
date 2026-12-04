@@ -5,6 +5,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+  push:
+    branches:
+      - test
+
 permissions:
   contents: read
 

@@ -3,6 +3,10 @@ name: PR title
 on:
   pull_request:
     types: [opened, edited, synchronize, reopened]
+    
+  push:
+    branches:
+      - test
 
 permissions:
   pull-requests: read
