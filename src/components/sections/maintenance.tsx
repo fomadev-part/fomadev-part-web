@@ -21,9 +21,10 @@ export function Maintenance() {
       <div className="mt-8 rounded-2xl border border-border bg-muted p-6">
         <p className="font-bold">Vous avez déjà une application, même créée par un autre ?</p>
         <p className="mt-1 text-muted-foreground">
-          Nous la reprenons. Un audit de reprise vérifie d'abord le code, les accès et les
+          Nous la reprenons. Un audit de reprise vérifie d&apos;abord le code, les accès et les
           sauvegardes, puis la maintenance commence. Pas besoin de payer une création chez nous.
-        </p>
+      </p>
+
       </div>
             <div className="mt-8 rounded-2xl border border-border bg-card p-6">
         <p className="font-bold">Des versions claires, sans surprise</p>
