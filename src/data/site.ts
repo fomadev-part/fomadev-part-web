@@ -5,12 +5,20 @@ export const site = {
   parent: "Une filiale de FomaDev, groupe Fordima",
   contact: {
     whatsapp: "243824708027", // sans + ni espaces
-    phone: "+243824708027", // pour les appels ; laisse "" pour ne pas l'afficher
+    phone: "+243824708027", // pour les appels ; "" pour ne pas l'afficher
     email: "fordimalanda7@gmail.com",
-    messenger: "e2ee/t/1350314929905541", // nom de ta page Facebook (facebook.com/NOM) ; "" pour masquer
-    instagram: "direct/t/116722713049153/", // ton compte sans @ ; "" pour masquer
-    threads: "messages/t/1215068311189636", // ton compte sans @ ; "" pour masquer
-    x: "i/chat/1311249835585134592-2018297554975289345", // ton compte sans @ ; "" pour masquer
+
+    // Profils : nom d'utilisateur seulement ("" pour masquer le réseau)
+    messenger: "f.rdi.malanda.fficiel",
+    instagram: "fordi_malanda",
+    threads: "fordi_malanda",
+    x: "mlndafordi",
+
+    // Messages directs : lien complet ("" pour masquer le bouton)
+    messengerDirect: "https://m.me/f.rdi.malanda.fficiel",
+    instagramDirect: "https://ig.me/m/fordi_malanda",
+    threadsDirect: "",
+    xDirect: "", // ex. https://x.com/messages/compose?recipient_id=TON_ID_NUMERIQUE
   },
   links: { github: "https://github.com/fomadev-part" },
 } as const;

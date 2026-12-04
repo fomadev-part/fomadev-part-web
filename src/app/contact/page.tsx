@@ -16,7 +16,7 @@ export default function ContactPage() {
   return (
     <>
       <Navbar />
-      <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-16">
+      <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-16">
         <SectionTitle
           tag="CONTACT"
           title="Parlons de votre projet"
@@ -25,23 +25,33 @@ export default function ContactPage() {
         <Suspense fallback={null}>
           <SelectedOffer />
         </Suspense>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="flex flex-col gap-3">
           {channels.map((ch) => (
-            <div key={ch.id} className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-6">
-              <h2 className="text-lg font-bold">{ch.label}</h2>
-              <p className="text-sm text-muted-foreground">{ch.detail}</p>
-              <p className="break-all font-mono text-sm">{ch.display}</p>
-              <LinkButton
-                href={ch.href}
-                variant="outline"
-                className="mt-auto"
-                {...(ch.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              >
-                {ch.cta}
-              </LinkButton>
-            </div>
+            <li
+              key={ch.id}
+              className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <div className="min-w-0">
+                <h2 className="text-lg font-bold">{ch.label}</h2>
+                <p className="text-sm text-muted-foreground">{ch.detail}</p>
+                <p className="mt-1 break-all font-mono text-sm">{ch.display}</p>
+              </div>
+              <div className="flex flex-col gap-2 sm:w-56 sm:shrink-0">
+                {ch.actions.map((a) => (
+                  <LinkButton
+                    key={a.label}
+                    href={a.href}
+                    variant={a.primary ? "primary" : "outline"}
+                    className="min-h-11"
+                    {...(a.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  >
+                    {a.label}
+                  </LinkButton>
+                ))}
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
         <div className="mt-10 rounded-2xl border border-border bg-muted p-6">
           <h2 className="text-lg font-bold">Pour gagner du temps</h2>
           <p className="mt-1 text-muted-foreground">

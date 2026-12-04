@@ -1,17 +1,31 @@
 import { site } from "@/data/site";
 import { whatsappLink } from "@/lib/whatsapp";
 
+export type Action = {
+  label: string;
+  href: string;
+  external: boolean;
+  primary?: boolean;
+};
+
 export type Channel = {
   id: string;
   label: string;
   detail: string;
   display: string;
-  href: string;
-  cta: string;
-  external: boolean;
+  actions: Action[];
 };
 
-const c = site.contact;
+const c: Record<keyof typeof site.contact, string> = site.contact;
+
+function socialActions(direct: string, profile: string): Action[] {
+  const actions: Action[] = [];
+  if (direct) {
+    actions.push({ label: "Message direct", href: direct, external: true, primary: true });
+  }
+  actions.push({ label: "Voir le profil", href: profile, external: true });
+  return actions;
+}
 
 const all: (Channel & { enabled: boolean })[] = [
   {
@@ -19,9 +33,14 @@ const all: (Channel & { enabled: boolean })[] = [
     label: "WhatsApp",
     detail: "Message ou appel WhatsApp.",
     display: c.phone || `+${c.whatsapp}`,
-    href: whatsappLink("Bonjour FomaDev-Part, je voudrais discuter de mon projet."),
-    cta: "Ouvrir WhatsApp",
-    external: true,
+    actions: [
+      {
+        label: "Écrire sur WhatsApp",
+        href: whatsappLink("Bonjour FomaDev-Part, je voudrais discuter de mon projet."),
+        external: true,
+        primary: true,
+      },
+    ],
     enabled: Boolean(c.whatsapp),
   },
   {
@@ -29,9 +48,7 @@ const all: (Channel & { enabled: boolean })[] = [
     label: "Appel téléphonique",
     detail: "Appelez-nous directement.",
     display: c.phone,
-    href: `tel:${c.phone}`,
-    cta: "Appeler",
-    external: false,
+    actions: [{ label: "Appeler", href: `tel:${c.phone}`, external: false }],
     enabled: Boolean(c.phone),
   },
   {
@@ -39,50 +56,46 @@ const all: (Channel & { enabled: boolean })[] = [
     label: "E-mail",
     detail: "Pour un message détaillé ou des documents.",
     display: c.email,
-    href: `mailto:${c.email}?subject=${encodeURIComponent("Projet FomaDev-Part")}`,
-    cta: "Envoyer un e-mail",
-    external: false,
+    actions: [
+      {
+        label: "Envoyer un e-mail",
+        href: `mailto:${c.email}?subject=${encodeURIComponent("Projet FomaDev-Part")}`,
+        external: false,
+      },
+    ],
     enabled: Boolean(c.email),
   },
   {
     id: "messenger",
     label: "Facebook Messenger",
-    detail: "Écrivez-nous sur Messenger.",
+    detail: c.messengerDirect ? "Écrivez-nous ou découvrez notre page." : "Retrouvez-nous sur Facebook.",
     display: `facebook.com/${c.messenger}`,
-    href: `https://www.messenger.com/${c.messenger}`,
-    cta: "Ouvrir Messenger",
-    external: true,
+    actions: socialActions(c.messengerDirect, `https://facebook.com/${c.messenger}`),
     enabled: Boolean(c.messenger),
   },
   {
     id: "instagram",
     label: "Instagram",
-    detail: "Envoyez-nous un message privé.",
+    detail: c.instagramDirect ? "Écrivez-nous ou découvrez notre profil." : "Retrouvez-nous sur Instagram.",
     display: `@${c.instagram}`,
-    href: `https://instagram.com/${c.instagram}`,
-    cta: "Voir le profil",
-    external: true,
+    actions: socialActions(c.instagramDirect, `https://instagram.com/${c.instagram}`),
     enabled: Boolean(c.instagram),
-  },
-  {
-    id: "threads",
-    label: "Threads",
-    detail: "Retrouvez-nous sur Threads.",
-    display: `@${c.threads}`,
-    href: `https://www.threads.com/@${c.threads}`,
-    cta: "Voir le profil",
-    external: true,
-    enabled: Boolean(c.threads),
   },
   {
     id: "x",
     label: "X",
-    detail: "Écrivez-nous sur X.",
+    detail: c.xDirect ? "Écrivez-nous ou découvrez notre profil." : "Retrouvez-nous sur X.",
     display: `@${c.x}`,
-    href: `https://x.com/${c.x}`,
-    cta: "Voir le profil",
-    external: true,
+    actions: socialActions(c.xDirect, `https://x.com/${c.x}`),
     enabled: Boolean(c.x),
+  },
+  {
+    id: "threads",
+    label: "Threads",
+    detail: c.threadsDirect ? "Écrivez-nous ou découvrez notre profil." : "Retrouvez-nous sur Threads.",
+    display: `@${c.threads}`,
+    actions: socialActions(c.threadsDirect, `https://www.threads.com/@${c.threads}`),
+    enabled: Boolean(c.threads),
   },
 ];
 
