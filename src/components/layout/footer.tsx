@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Logo } from "@/components/shared/logo";
 import { site } from "@/data/site";
 
@@ -10,14 +11,19 @@ export function Footer() {
           <p>{site.tagline}</p>
         </div>
         <p>{site.parent}</p>
-        <a
-          href={site.links.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="transition-colors hover:text-foreground"
-        >
-          GitHub
-        </a>
+        <div className="flex gap-6">
+          <Link href="/contact" className="transition-colors hover:text-foreground">
+            Contact
+          </Link>
+          <a
+            href={site.links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-foreground"
+          >
+            GitHub
+          </a>
+        </div>
       </div>
     </footer>
   );

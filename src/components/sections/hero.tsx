@@ -2,7 +2,6 @@ import { BlurFade } from "@/components/ui/blur-fade";
 import { LinkButton } from "@/components/shared/link-button";
 import { creationPlans } from "@/data/offre";
 import { formatUsd } from "@/lib/format";
-import { whatsappLink } from "@/lib/whatsapp";
 
 const startingPrice = Math.min(...creationPlans.map((p) => p.price));
 
@@ -26,13 +25,7 @@ export function Hero() {
       </BlurFade>
       <BlurFade delay={0.35}>
         <div className="flex flex-col gap-4 sm:flex-row">
-          <LinkButton
-            href={whatsappLink("Bonjour FomaDev-Part, je voudrais créer une application.")}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Écrire sur WhatsApp
-          </LinkButton>
+          <LinkButton href="/contact">Nous contacter</LinkButton>
           <LinkButton href="#creation" variant="outline">
             Voir les offres
           </LinkButton>
