@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/shared/logo";
 import { LinkButton } from "@/components/shared/link-button";
+import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { site } from "@/data/site";
 
 const links = [
@@ -13,7 +14,7 @@ const links = [
 export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur">
-      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-6">
+      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
         <Link href="/" aria-label={`${site.name}, accueil`}>
           <Logo />
         </Link>
@@ -24,9 +25,13 @@ export function Navbar() {
             </Link>
           ))}
         </nav>
-        <LinkButton href="/contact" className="min-h-11 px-4 text-sm md:px-6 md:text-base">
-          Nous contacter
-        </LinkButton>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <ThemeToggle />
+          <LinkButton href="/contact" className="min-h-11 px-4 text-sm md:px-6 md:text-base">
+            <span className="sm:hidden">Contact</span>
+            <span className="hidden sm:inline">Nous contacter</span>
+          </LinkButton>
+        </div>
       </div>
     </header>
   );

@@ -3,6 +3,7 @@ export const site = {
   tagline: "Development Partner",
   description: "Création et maintenance d'applications web, mobile et desktop.",
   parent: "Une filiale de FomaDev, groupe Fordima",
+  founder: { name: "Fordi Malanda", role: "fondateur" },
   contact: {
     whatsapp: "243824708027",
     phone: "+243824708027",

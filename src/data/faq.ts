@@ -5,7 +5,7 @@ export const faq = [
   },
   {
     q: "Qui possède le code ?",
-    a: "Vous. Le code de votre application vous est livré à votre nom. Les composants FomaDev sous licence FPL restent à FomaDev.",
+    a: "Vous. Le code de votre application vous est livré à votre nom.",
   },
   {
     q: "Puis-je arrêter la maintenance quand je veux ?",
