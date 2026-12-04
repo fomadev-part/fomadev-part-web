@@ -14,9 +14,9 @@ export function Logo({ className, size = 40 }: { className?: string; size?: numb
           <circle cx="95" cy="134" r="7" />
         </g>
         <polygon points="168,126 204,147 204,189 168,210 132,189 132,147" className="fill-background" />
-        <polygon points="168,142 190,155 190,181 168,194 146,181 146,155" className="fill-primary stroke-primary" strokeWidth={6} strokeLinejoin="round" />
+        <polygon points="168,142 190,155 190,181 168,194 146,181 146,155" className="fill-[#F59E0B] stroke-[#F59E0B]" strokeWidth={6} strokeLinejoin="round" />
       </svg>
-      <span className="text-xl font-extrabold tracking-tight text-brand">
+      <span className="text-lg font-extrabold tracking-tight text-brand sm:text-xl">
         FomaDev<span className="text-primary">-Part</span>
       </span>
     </span>
