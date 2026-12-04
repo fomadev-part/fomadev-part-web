@@ -64,9 +64,9 @@ export default function ContactPage() {
           </p>
         </div>
         <div className="mt-8">
-          <LinkButton href="/" variant="outline">
-            Retour à l'accueil
-          </LinkButton>
+            <LinkButton href="/" variant="outline">
+                Retour à l&apos;accueil
+            </LinkButton>
         </div>
       </main>
       <Footer />
