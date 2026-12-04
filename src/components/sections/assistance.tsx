@@ -26,7 +26,7 @@ export function Assistance() {
               </li>
             ))}
           </ul>
-          <LinkButton href="/contact?offre=Assistance%20achat">Demander de l'aide</LinkButton>
+          <LinkButton href="/contact?offre=Assistance%20achat">Demander de l&apos;aide</LinkButton>
         </div>
       </BlurFade>
     </section>
