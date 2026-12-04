@@ -4,21 +4,19 @@ export const site = {
   description: "Création et maintenance d'applications web, mobile et desktop.",
   parent: "Une filiale de FomaDev, groupe Fordima",
   contact: {
-    whatsapp: "243824708027", // sans + ni espaces
-    phone: "+243824708027", // pour les appels ; "" pour ne pas l'afficher
+    whatsapp: "243824708027",
+    phone: "+243824708027",
     email: "fordimalanda7@gmail.com",
 
-    // Profils : nom d'utilisateur seulement ("" pour masquer le réseau)
     messenger: "f.rdi.malanda.fficiel",
     instagram: "fordi_malanda",
     threads: "fordi_malanda",
     x: "mlndafordi",
 
-    // Messages directs : lien complet ("" pour masquer le bouton)
     messengerDirect: "https://m.me/f.rdi.malanda.fficiel",
     instagramDirect: "https://ig.me/m/fordi_malanda",
-    threadsDirect: "",
-    xDirect: "", // ex. https://x.com/messages/compose?recipient_id=TON_ID_NUMERIQUE
+    threadsDirect: "https://www.threads.com/messages/t/1215068311189636",
+    xDirect: "https://x.com/i/chat/1311249835585134592-2018297554975289345",
   },
   links: { github: "https://github.com/fomadev-part" },
 } as const;
