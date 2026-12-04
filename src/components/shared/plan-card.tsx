@@ -1,7 +1,6 @@
 import { LinkButton } from "@/components/shared/link-button";
 import type { Plan } from "@/data/offre";
 import { formatUsd } from "@/lib/format";
-import { whatsappLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 export function PlanCard({
@@ -47,9 +46,7 @@ export function PlanCard({
         ))}
       </ul>
       <LinkButton
-        href={whatsappLink(`Bonjour FomaDev-Part, je suis intéressé par ${kind} ${plan.name}.`)}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={`/contact?offre=${encodeURIComponent(`${kind} ${plan.name}`)}`}
         variant={plan.popular ? "primary" : "outline"}
       >
         Choisir {plan.name}
