@@ -1,7 +1,6 @@
 import { BlurFade } from "@/components/ui/blur-fade";
 import { LinkButton } from "@/components/shared/link-button";
 import { SectionTitle } from "@/components/shared/section-title";
-import { whatsappLink } from "@/lib/whatsapp";
 
 const points = [
   "Nous créons vos comptes (e-mail, domaine, serveur) à votre nom.",
@@ -27,13 +26,7 @@ export function Assistance() {
               </li>
             ))}
           </ul>
-          <LinkButton
-            href={whatsappLink("Bonjour FomaDev-Part, j'ai besoin d'aide pour acheter un serveur ou un domaine.")}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Demander de l'aide
-          </LinkButton>
+          <LinkButton href="/contact?offre=Assistance%20achat">Demander de l'aide</LinkButton>
         </div>
       </BlurFade>
     </section>
