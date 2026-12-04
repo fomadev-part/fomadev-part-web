@@ -1,6 +1,5 @@
 import { LinkButton } from "@/components/shared/link-button";
 import { site } from "@/data/site";
-import { whatsappLink } from "@/lib/whatsapp";
 
 export function Contact() {
   return (
@@ -10,16 +9,11 @@ export function Contact() {
         Parlons de votre application
       </h2>
       <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
-        Écrivez-nous, nous réglons tout ensemble en discutant.
+        Écrivez-nous ou appelez-nous : choisissez le moyen qui vous convient, nous réglons tout
+        ensemble en discutant.
       </p>
       <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-        <LinkButton
-          href={whatsappLink("Bonjour FomaDev-Part, je voudrais discuter de mon projet.")}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Écrire sur WhatsApp
-        </LinkButton>
+        <LinkButton href="/contact">Nous contacter</LinkButton>
         <LinkButton href={`mailto:${site.contact.email}`} variant="outline">
           Envoyer un e-mail
         </LinkButton>
