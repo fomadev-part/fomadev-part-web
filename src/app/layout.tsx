@@ -11,8 +11,26 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://fomadev-part-web.fomadev0.workers.dev"),
   title: `${site.name} — ${site.tagline}`,
   description: site.description,
+  openGraph: {
+    title: `${site.name} — ${site.tagline}`,
+    description: "Votre application web, mobile ou desktop, créée pour 9,9 $.",
+    url: "/",
+    siteName: site.name,
+    locale: "fr_FR",
+    type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "FomaDev-Part : votre application créée pour 9,9 $",
+      },
+    ],
+  },
+  twitter: { card: "summary_large_image", images: ["/og-image.png"] },
 };
 
 // Sombre par défaut ; clair seulement si le visiteur l'a choisi.
