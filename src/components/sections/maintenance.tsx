@@ -21,11 +21,11 @@ export function Maintenance() {
       <div className="mt-8 rounded-2xl border border-border bg-muted p-6">
         <p className="font-bold">Vous avez déjà une application, même créée par un autre ?</p>
         <p className="mt-1 text-muted-foreground">
-          Nous la reprenons. Un audit de reprise vérifie d'abord le code, les accès et les
+          Nous la reprenons. Un audit de reprise vérifie d&apos;abord le code, les accès et les
           sauvegardes, puis la maintenance commence. Pas besoin de payer une création chez nous.
         </p>
       </div>
-            <div className="mt-8 rounded-2xl border border-border bg-card p-6">
+      <div className="mt-8 rounded-2xl border border-border bg-card p-6">
         <p className="font-bold">Des versions claires, sans surprise</p>
         <p className="mt-1 text-muted-foreground">
           Nous gérons aussi la sortie de vos versions selon la logique SemVer
@@ -46,7 +46,7 @@ export function Maintenance() {
           <li>
             <span className="font-mono font-bold text-primary">2.5.0 → 3.0.0</span>
             <br />
-            Majeure : un changement important, annoncé à l'avance.
+            Majeure : un changement important, annoncé à l&apos;avance.
           </li>
         </ul>
       </div>
