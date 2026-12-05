@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 jobs:
-  # Vérifie uniquement le titre des Pull Requests vers main
+  # Vérifie uniquement le titre des Pull Requests vers main 
   conventional-title:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
