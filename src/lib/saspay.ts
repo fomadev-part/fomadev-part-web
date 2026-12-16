@@ -1,56 +1,55 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 
-/**
- * Lit une variable depuis l'environnement Cloudflare (runtime)
- * avec repli sur process.env (dev local / build).
- */
 function getEnv(key: string): string | undefined {
   try {
     const { env } = getCloudflareContext();
     const value = (env as Record<string, unknown>)[key];
-    if (typeof value === "string" && value.length > 0) {
-      return value;
-    }
-  } catch {
-    // Hors contexte Cloudflare (ex: build), on ignore
-  }
+    if (typeof value === "string" && value.length > 0) return value;
+  } catch {}
   return process.env[key];
 }
 
 export interface CreatePaymentInput {
   amount: number;
   currency?: string;
-  description: string;
-  customerPhone?: string;
+  description?: string;
+  customerName?: string;
   customerEmail?: string;
-  callbackUrl?: string;
+  customerPhone?: string;
+  country?: string;
+  returnUrl?: string;
   metadata?: Record<string, string>;
 }
 
 export async function createSasPayCheckout(input: CreatePaymentInput) {
   const apiKey = getEnv("SASPAY_API_KEY");
-  const baseUrl =
-    getEnv("SASPAY_BASE_URL") || "https://api.saspay.me/api/v1";
-  const appUrl =
-    getEnv("NEXT_PUBLIC_APP_URL") ||
-    "https://fomadev-part-web.fomadev0.workers.dev";
+  const baseUrl = getEnv("SASPAY_BASE_URL") || "https://api.saspay.me/api/v1";
 
   if (!apiKey) {
     throw new Error("SASPAY_API_KEY manquante dans les variables Cloudflare");
   }
 
-  const payload = {
-    amount: input.amount,
+  // SasPay exige un montant sous forme de chaîne décimale ("25.00")
+  const amountStr = Number(input.amount).toFixed(2);
+
+  // Champs obligatoires : customer_email et customer_name
+  const customerEmail = input.customerEmail || "client@fomadev-part.app";
+  const customerName = input.customerName || "Client FomaDev";
+
+  const payload: Record<string, unknown> = {
+    amount: amountStr,
     currency: input.currency || "USD",
-    description: input.description,
-    customer_phone: input.customerPhone,
-    customer_email: input.customerEmail,
-    callback_url:
-      input.callbackUrl || `${appUrl}/api/paiements/webhook`,
+    customer_email: customerEmail,
+    customer_name: customerName,
+    description: input.description || "Paiement FomaDev-Part",
     metadata: input.metadata || {},
   };
 
-  const res = await fetch(`${baseUrl}/payments/checkout/`, {
+  if (input.customerPhone) payload.customer_phone = input.customerPhone;
+  if (input.country) payload.country = input.country;
+  if (input.returnUrl) payload.return_url = input.returnUrl;
+
+  const res = await fetch(`${baseUrl}/checkout-sessions/`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,
@@ -63,10 +62,8 @@ export async function createSasPayCheckout(input: CreatePaymentInput) {
   const data = await res.json().catch(() => null);
 
   if (!res.ok) {
-    throw new Error(
-      `SasPay error (${res.status}): ${JSON.stringify(data)}`
-    );
+    throw new Error(`SasPay error (${res.status}): ${JSON.stringify(data)}`);
   }
 
-  return data;
+  return data; // contient checkout_url, id, etc.
 }
