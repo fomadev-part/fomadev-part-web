@@ -1,5 +1,21 @@
-const SASPAY_BASE_URL =
-  process.env.SASPAY_BASE_URL || "https://api.saspay.me/api/v1";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
+
+/**
+ * Lit une variable depuis l'environnement Cloudflare (runtime)
+ * avec repli sur process.env (dev local / build).
+ */
+function getEnv(key: string): string | undefined {
+  try {
+    const { env } = getCloudflareContext();
+    const value = (env as Record<string, unknown>)[key];
+    if (typeof value === "string" && value.length > 0) {
+      return value;
+    }
+  } catch {
+    // Hors contexte Cloudflare (ex: build), on ignore
+  }
+  return process.env[key];
+}
 
 export interface CreatePaymentInput {
   amount: number;
@@ -12,7 +28,13 @@ export interface CreatePaymentInput {
 }
 
 export async function createSasPayCheckout(input: CreatePaymentInput) {
-  const apiKey = process.env.SASPAY_API_KEY;
+  const apiKey = getEnv("SASPAY_API_KEY");
+  const baseUrl =
+    getEnv("SASPAY_BASE_URL") || "https://api.saspay.me/api/v1";
+  const appUrl =
+    getEnv("NEXT_PUBLIC_APP_URL") ||
+    "https://fomadev-part-web.fomadev0.workers.dev";
+
   if (!apiKey) {
     throw new Error("SASPAY_API_KEY manquante dans les variables Cloudflare");
   }
@@ -24,12 +46,11 @@ export async function createSasPayCheckout(input: CreatePaymentInput) {
     customer_phone: input.customerPhone,
     customer_email: input.customerEmail,
     callback_url:
-      input.callbackUrl ||
-      `${process.env.NEXT_PUBLIC_APP_URL || "https://fomadev-part-web.fomadev0.workers.dev"}/api/paiements/webhook`,
+      input.callbackUrl || `${appUrl}/api/paiements/webhook`,
     metadata: input.metadata || {},
   };
 
-  const res = await fetch(`${SASPAY_BASE_URL}/payments/checkout/`, {
+  const res = await fetch(`${baseUrl}/payments/checkout/`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,
@@ -47,5 +68,5 @@ export async function createSasPayCheckout(input: CreatePaymentInput) {
     );
   }
 
-  return data; // Contient généralement checkout_url, reference, etc.
+  return data;
 }

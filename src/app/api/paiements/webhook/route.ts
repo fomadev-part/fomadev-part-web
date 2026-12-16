@@ -1,13 +1,27 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 export const dynamic = "force-dynamic";
+
+function getWebhookSecret(): string | undefined {
+  try {
+    const { env } = getCloudflareContext();
+    const value = (env as Record<string, unknown>).SASPAY_WEBHOOK_SECRET;
+    if (typeof value === "string" && value.length > 0) {
+      return value;
+    }
+  } catch {
+    // Hors contexte Cloudflare
+  }
+  return process.env.SASPAY_WEBHOOK_SECRET;
+}
 
 export async function POST(req: Request) {
   const rawBody = await req.text();
   const signatureHeader = req.headers.get("x-webhook-signature");
   const timestamp = req.headers.get("x-webhook-timestamp");
-  const secret = process.env.SASPAY_WEBHOOK_SECRET;
+  const secret = getWebhookSecret();
 
   if (!secret) {
     console.error("SASPAY_WEBHOOK_SECRET manquant");
@@ -58,7 +72,7 @@ export async function POST(req: Request) {
   }
 
   // 5. Traitement de l'événement
-  let event: any;
+  let event: Record<string, unknown>;
   try {
     event = JSON.parse(rawBody);
   } catch {
@@ -66,6 +80,8 @@ export async function POST(req: Request) {
   }
 
   console.log("Webhook SasPay validé:", JSON.stringify(event));
+
+  // Ici plus tard : mise à jour du statut de phase (Phase 2 / Phase 3) en D1/KV
 
   return NextResponse.json({ received: true }, { status: 200 });
 }
