@@ -19,7 +19,10 @@ export async function POST(req: Request) {
     } = body;
 
     if (!amount || Number(amount) <= 0) {
-      return NextResponse.json({ error: "Montant invalide" }, { status: 400 });
+      return NextResponse.json(
+        { error: "Montant invalide" },
+        { status: 400 }
+      );
     }
 
     const payment = await createSasPayCheckout({
@@ -36,13 +39,29 @@ export async function POST(req: Request) {
       },
     });
 
+    // SasPay renvoie généralement les infos dans payment.data
+    const data = payment?.data ?? payment;
+
+    const checkoutUrl =
+      data?.checkout_url ||
+      payment?.checkout_url ||
+      payment?.payment_url ||
+      payment?.url ||
+      null;
+
+    const paymentId = data?.id || payment?.id || null;
+    const status = data?.status || payment?.status || null;
+
     return NextResponse.json({
       success: true,
+      checkoutUrl,
+      paymentId,
+      status,
       payment,
-      checkoutUrl: payment.checkout_url || null,
     });
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Erreur serveur";
+    const message =
+      err instanceof Error ? err.message : "Erreur serveur";
     console.error("Erreur création paiement:", err);
     return NextResponse.json({ error: message }, { status: 500 });
   }
